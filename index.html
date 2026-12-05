@@ -3,49 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rakshit Singh | Level 50 Quant Dev Portfolio</title>
+    <title>Rakshit Singh Jalal | Quant Developer & AI Engineer</title>
     
-    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /*===== GOOGLE FONTS & VARIABLES (Monochromatic Theme) =====*/
-        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap");
-
+        /*===== VARIABLES & DESIGN TOKENS =====*/
         :root {
-            /* Theme Colors (Minimalist Dark) */
-            --color-primary: #FF5722; /* Vibrant Accent Orange */
-            --color-background-dark: #0F0F1A; /* Deep Space Background */
-            --color-background-medium: #1A1A2E; /* Primary Section Background */
-            --color-card: #202038; /* Card/Skills Background */
-            --color-text-main: #F8F8F8; /* Main Text White */
-            --color-text-light: #AAAAAA; /* Secondary Text Gray */
-            
-            /* Typography & Spacing */
-            --header-height: 4rem;
-            --font-weight-bold: 800;
-            --font-weight-semi: 600;
-            --big-font-size: 3rem;
-            --h1-font-size: 2rem;
-            --h2-font-size: 1.5rem;
-            --normal-font-size: 1rem;
-            --section-padding: 8rem 0 6rem;
+            --color-primary: #FF5722;
+            --color-primary-glow: rgba(255, 87, 34, 0.35);
+            --color-primary-hover: #FF7043;
+            --color-bg-dark: #090910;
+            --color-bg-medium: #11111C;
+            --color-card: rgba(24, 24, 38, 0.75);
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-text-main: #F8FAFC;
+            --color-text-muted: #94A3B8;
+            --color-accent-green: #10B981;
 
-            /* Z-index */
+            --header-height: 4.5rem;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
             --z-fixed: 100;
+            --z-modal: 1000;
         }
 
-        @media screen and (min-width: 968px) {
-            :root {
-                --big-font-size: 5rem;
-                --h1-font-size: 2.5rem;
-                --h2-font-size: 1.75rem;
-                --normal-font-size: 1.1rem;
-            }
-        }
-
-        /*===== BASE & GLOBAL RESET =====*/
+        /*===== RESET & BASE =====*/
         *, ::before, ::after {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         html {
@@ -53,674 +43,1335 @@
         }
 
         body {
-            margin: var(--header-height) 0 0 0;
-            font-family: 'Poppins', sans-serif;
-            font-size: var(--normal-font-size);
+            font-family: var(--font-sans);
+            background-color: var(--color-bg-dark);
             color: var(--color-text-main);
-            background-color: var(--color-background-dark);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
-        }
-
-        h1, h2, h3, p {
-            margin: 0;
-            color: var(--color-text-main);
-        }
-
-        ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 87, 34, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
         a {
             text-decoration: none;
-            color: var(--color-primary);
-            transition: color 0.3s, opacity 0.3s;
+            color: inherit;
+            transition: all 0.3s ease;
         }
-        a:hover {
-            opacity: 0.7;
+
+        ul {
+            list-style: none;
         }
 
         img {
             max-width: 100%;
-            height: auto;
             display: block;
         }
 
-        /*===== UTILITY CLASSES & LAYOUT ===== */
-        .section-title {
-            position: relative;
-            font-size: var(--h1-font-size);
-            color: var(--color-primary);
-            margin-bottom: 5rem;
-            text-align: center;
-            font-weight: var(--font-weight-bold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-title::after {
-            content: "";
-            position: absolute;
-            width: 100px;
-            height: 0.25rem;
-            left: 0;
-            right: 0;
-            margin: auto;
-            bottom: -1rem; /* Separated from text */
-            background-color: var(--color-primary);
-            box-shadow: 0 0 10px var(--color-primary); /* Subtle title glow */
-            border-radius: 5px;
+        /*===== REUSABLE CLASSES =====*/
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
 
         .section {
-            padding: var(--section-padding);
-            background-color: var(--color-background-dark);
-            transition: background-color 0.4s ease-in-out;
-        }
-        
-        /* Alternate background for visual break */
-        .section:nth-child(even) {
-            background-color: var(--color-background-medium);
+            padding: 6.5rem 0;
+            position: relative;
         }
 
-        .bd-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
+        .section-alt {
+            background-color: rgba(17, 17, 28, 0.65);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
         }
 
-        /*===== NAV & HEADER (Slightly taller and fixed) =====*/
-        .l-header {
-            width: 100%;
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 0.6rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #090910;
+            box-shadow: 0 4px 20px var(--color-primary-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 87, 34, 0.5);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-text-main);
+            border: 1px solid var(--color-border);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        /*===== HEADER & NAV =====*/
+        .header {
             position: fixed;
             top: 0;
             left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(9, 9, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
             z-index: var(--z-fixed);
-            background-color: rgba(15, 15, 26, 0.95); /* Semi-transparent deep navy */
-            backdrop-filter: blur(5px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
         }
 
         .nav {
-            height: var(--header-height);
+            height: 100%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
         }
 
         .nav__logo {
-            color: var(--color-primary);
-            font-size: var(--h2-font-size);
-            font-weight: 900;
-            letter-spacing: 1px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
-        /* (Mobile menu styles remain similar for functionality) */
-        @media screen and (max-width: 767px) {
+        .nav__logo span {
+            color: var(--color-primary);
+        }
+
+        .nav__list {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        .nav__link {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            position: relative;
+        }
+
+        .nav__link:hover,
+        .nav__link.active-link {
+            color: var(--color-primary);
+        }
+
+        .nav__link.active-link::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color-primary);
+            border-radius: 2px;
+        }
+
+        .nav__toggle {
+            display: none;
+            font-size: 1.7rem;
+            color: var(--color-text-main);
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav__toggle {
+                display: block;
+            }
             .nav__menu {
                 position: fixed;
                 top: var(--header-height);
                 right: -100%;
-                width: 70%;
-                height: 100%;
-                padding: 2rem;
-                background-color: var(--color-background-medium);
-                transition: 0.4s;
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+                width: 75%;
+                max-width: 300px;
+                height: calc(100vh - var(--header-height));
+                background: var(--color-bg-medium);
+                border-left: 1px solid var(--color-border);
+                padding: 2.5rem 2rem;
+                transition: right 0.35s ease;
+            }
+            .nav__menu.show {
+                right: 0;
+            }
+            .nav__list {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.8rem;
             }
         }
-        .nav__link {
-            color: var(--color-text-main);
-            position: relative;
-            font-weight: var(--font-weight-semi);
-        }
-        .nav__link:hover {
-            color: var(--color-primary);
-            opacity: 1;
-        }
-        .active-link {
-            color: var(--color-primary) !important;
-        }
-        .active-link::after {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 0.15rem;
-            left: 0;
-            bottom: -5px;
-            background-color: var(--color-primary);
-            border-radius: 5px;
-        }
 
-        /*===== HOME (Hero Section - Focused on Impact) =====*/
+        /*===== HERO SECTION =====*/
         .home {
             min-height: 100vh;
-            align-content: center;
-            padding-top: var(--header-height);
-            text-align: center;
-            place-items: center; /* Center content in grid */
+            padding-top: calc(var(--header-height) + 2rem);
+            display: flex;
+            align-items: center;
         }
-        
-        .home__data {
-            grid-area: data;
+
+        .home__grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            align-items: center;
+            gap: 3.5rem;
         }
-        .home__img {
-            grid-area: img;
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
         }
-        .home__social {
-            grid-area: social;
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent-green);
+            box-shadow: 0 0 8px var(--color-accent-green);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
         }
 
         .home__title {
-            font-size: var(--big-font-size);
-            font-weight: 900;
-            line-height: 1;
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
         }
 
-        .home__title-color {
-            color: var(--color-primary);
-            display: block;
-        }
-        .home__title-subtitle {
-            font-size: var(--h2-font-size);
-            color: var(--color-text-light);
-            font-weight: 300;
-            margin-bottom: 3rem;
-            letter-spacing: 1px;
-        }
-        
-        /* Profile Image Pulsing Effect */
-        .home__img img {
-            border-radius: 50%;
-            border: 5px solid var(--color-primary);
-            box-shadow: 0 0 25px rgba(255, 87, 34, 0.6); 
-            animation: pulse-glow 2s infinite alternate;
+        .home__title span {
+            background: linear-gradient(135deg, #FF5722 0%, #FF9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        @keyframes pulse-glow {
-            from { box-shadow: 0 0 15px var(--color-primary); }
-            to { box-shadow: 0 0 30px var(--color-primary), 0 0 10px rgba(255, 87, 34, 0.4); }
+        .home__subtitle {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
         }
 
-        /* Button Styling - Lift and Glow */
-        .button {
-            display: inline-block;
-            background-color: var(--color-primary);
-            color: var(--color-background-dark);
-            padding: 1rem 3.5rem;
-            font-weight: var(--font-weight-semi);
-            border-radius: 0.5rem;
-            transition: all 0.4s ease;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            border: none;
-            cursor: pointer;
+        .home__desc {
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin-bottom: 2.2rem;
         }
 
-        .button:hover {
-            box-shadow: 0 0 20px var(--color-primary);
-            transform: translateY(-3px) scale(1.02);
-            background-color: #FF7043;
-            color: var(--color-background-dark);
-            opacity: 1;
-        }
-
-        /* ===== ABOUT (Clean, Structured) =====*/
-        .about__container {
-            gap: 4rem;
-        }
-        .about__text {
-            color: var(--color-text-light);
-        }
-
-        /* ===== SKILLS (Modern Data Cards) =====*/
-        .skills__container {
-            gap: 4rem;
-        }
-        
-        .skills__list {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .skills__data {
-            padding: 1.5rem;
-            border-radius: 0.75rem;
-            background-color: var(--color-card);
-            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--color-card);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            position: relative;
-        }
-        /* Card Hover Effect */
-        .skills__data:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 87, 34, 0.4);
-        }
-
-        .skills__names {
+        .home__actions {
             display: flex;
-            align-items: center;
-            width: 100%;
-            justify-content: space-between;
-            margin-bottom: 0.75rem;
-        }
-        
-        .skills__icon {
-            font-size: 2rem;
-            color: var(--color-primary);
-            margin-right: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
         }
 
-        .skills__bar {
-            position: relative;
-            width: 100%;
-            height: 0.5rem;
-            background-color: var(--color-background-medium);
+        .home__socials {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .home__social-link {
+            width: 42px;
+            height: 42px;
             border-radius: 0.5rem;
-        }
-
-        .skills__percentage {
-            position: absolute;
-            left: 0;
-            top: 0;
-            background-color: var(--color-primary);
-            height: 100%;
-            border-radius: 0.5rem;
-            transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1.0); /* Smoother animation */
-        }
-        
-        /* SKILL WIDTHS */
-        .skills__trading .skills__percentage { width: 90%; }
-        .skills__html .skills__percentage { width: 75%; }
-        .skills__prompt .skills__percentage { width: 85%; }
-
-
-        /* ===== WORK (Interactive Project Showcase) =====*/
-        .work__container {
-            gap: 2rem;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Larger minimum size */
-        }
-
-        .work__img {
-            border-radius: 0.75rem;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
-            transition: transform 0.4s ease;
-        }
-        .work__img:hover {
-            transform: scale(1.05);
-            box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.8);
-        }
-
-        .work__img img {
-            transition: transform 0.6s ease;
-            filter: brightness(0.7);
-        }
-
-        /* Project Overlay Effect */
-        .work__img p {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: rgba(255, 87, 34, 0.8); /* Accent colored overlay */
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            font-weight: var(--font-weight-bold);
-            font-size: var(--h2-font-size);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-background-dark);
-            text-align: center;
-            padding: 1rem;
-        }
-        .work__img:hover p {
-            opacity: 1;
+            font-size: 1.3rem;
+            color: var(--color-text-muted);
         }
 
-
-        /* ===== CONTACT (Professional Layout) =====*/
-        .contact__container {
-            gap: 4rem;
-        }
-        
-        .contact__info, .contact__form-wrapper {
-            padding: 2rem;
-            background-color: var(--color-background-medium);
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        .home__social-link:hover {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            transform: translateY(-3px);
         }
 
-        .contact__info p {
-            color: var(--color-text-light);
-            margin-bottom: 1.5rem;
+        .home__img-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
         }
-        .contact__info a {
+
+        .home__img-box {
+            width: 320px;
+            height: 320px;
+            border-radius: 1.5rem;
+            padding: 8px;
+            background: linear-gradient(145deg, var(--color-primary), rgba(255, 87, 34, 0.1));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--color-primary-glow);
+            position: relative;
+        }
+
+        .home__img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1.1rem;
+            background-color: #161625;
+        }
+
+        @media screen and (max-width: 900px) {
+            .home__grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .home__desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .home__actions, .home__socials {
+                justify-content: center;
+            }
+            .home__img-wrapper {
+                order: -1;
+            }
+            .home__img-box {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        /*===== ABOUT SECTION =====*/
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about__text p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+        }
+
+        .about__text strong {
             color: var(--color-text-main);
+        }
+
+        .about__stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 0.9rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-primary);
+        }
+
+        .stat-card__num {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card__label {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+        }
+
+        @media screen and (max-width: 850px) {
+            .about__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /*===== SKILLS SECTION =====*/
+        .skills__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .skill-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 87, 34, 0.5);
+        }
+
+        .skill-card__header {
             display: flex;
             align-items: center;
+            gap: 0.9rem;
             margin-bottom: 1.5rem;
-            transition: color 0.3s;
         }
 
-        .contact__info a:hover {
+        .skill-card__icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 0.7rem;
+            background: rgba(255, 87, 34, 0.12);
             color: var(--color-primary);
-        }
-
-        .contact__info i {
-            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.5rem;
-            margin-right: 1rem;
         }
 
-        .contact__input {
-            width: 100%;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--color-primary);
-            outline: none;
+        .skill-card__title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
             margin-bottom: 1.5rem;
-            background-color: var(--color-background-dark);
+        }
+
+        .skill-tag {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.4rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--color-border);
             color: var(--color-text-main);
-            font-size: var(--normal-font-size);
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        
-        .contact__input:focus {
-            border-color: #FF7043;
-            box-shadow: 0 0 8px rgba(255, 87, 34, 0.5);
         }
 
-        .contact__input::placeholder {
-            color: var(--color-text-light);
+        .skill-meter__info {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.4rem;
         }
 
-        /* ===== FOOTER (Minimalist) =====*/
+        .skill-meter__bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .skill-meter__fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), #FF9800);
+            border-radius: 999px;
+        }
+
+        /*===== CERTIFICATIONS SECTION (WITH PDF VIEWER) =====*/
+        .cert__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-primary);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .cert-card__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-primary);
+            background: rgba(255, 87, 34, 0.1);
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.35rem;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card__title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card__issuer {
+            font-size: 0.92rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-card__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: auto;
+        }
+
+        .btn-sm {
+            padding: 0.65rem 1.15rem;
+            font-size: 0.85rem;
+        }
+
+        /*===== PROJECTS SECTION =====*/
+        .projects__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .project-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-primary);
+        }
+
+        .project-card__thumb {
+            height: 185px;
+            background: linear-gradient(135deg, #161626 0%, #1F1F35 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .project-card__thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-card__fallback-icon {
+            font-size: 3.2rem;
+            color: var(--color-primary);
+            opacity: 0.85;
+        }
+
+        .project-card__body {
+            padding: 1.6rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card__title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-card__desc {
+            font-size: 0.92rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.2rem;
+            flex: 1;
+        }
+
+        .project-card__tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-card__tech span {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--color-primary);
+            background: rgba(255, 87, 34, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.3rem;
+        }
+
+        .project-card__links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .project-card__links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--color-text-main);
+        }
+
+        .project-card__links a:hover {
+            color: var(--color-primary);
+        }
+
+        /*===== CONTACT SECTION =====*/
+        .contact__grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 2.5rem;
+        }
+
+        .contact__card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 2.2rem;
+        }
+
+        .contact__item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.7rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border);
+            margin-bottom: 1rem;
+        }
+
+        .contact__item:hover {
+            border-color: var(--color-primary);
+        }
+
+        .contact__item i {
+            font-size: 1.4rem;
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.95rem 1.1rem;
+            border-radius: 0.6rem;
+            background: var(--color-bg-dark);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-primary);
+        }
+
+        @media screen and (max-width: 850px) {
+            .contact__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /*===== PDF MODAL VIEWER =====*/
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 10, 0.88);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: var(--z-modal);
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal__content {
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            background: var(--color-bg-medium);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal__header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal__title {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .modal__close {
+            background: transparent;
+            border: none;
+            color: var(--color-text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .modal__close:hover {
+            color: var(--color-primary);
+        }
+
+        .modal__body {
+            flex: 1;
+            background: #1a1a24;
+        }
+
+        .modal__body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /*===== FOOTER =====*/
         .footer {
-            background-color: var(--color-background-dark);
-            color: var(--color-text-main);
+            padding: 2.5rem 0;
             text-align: center;
-            padding: 3rem 0;
-            border-top: 5px solid var(--color-primary);
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
         }
 
-        .footer__copy {
-            font-size: var(--normal-font-size);
-            color: var(--color-text-light);
-        }
-
-        /* ===== MEDIA QUERIES (Desktop Layout) =====*/
-        @media screen and (min-width: 768px) {
-            body { margin: 0; }
-            .nav__list { display: flex; padding-top: 0; }
-            .nav__item { margin-left: 3rem; margin-bottom: 0; }
-            .nav__toggle { display: none; }
-            
-            .home {
-                grid-template-areas: 
-                    "social data img"
-                    ". . ."
-                ;
-                grid-template-columns: 1fr 2fr 2fr;
-                gap: 2rem;
-                text-align: left;
-            }
-            .home__data { align-self: center; }
-            .home__img { align-self: flex-end; }
-            .home__social { justify-content: flex-start; flex-direction: column; }
-            .home__social-icon { margin-bottom: 1.5rem; margin-right: 0; font-size: 2.5rem; }
-            
-            .about__container {
-                grid-template-columns: 1fr 2fr;
-                align-items: center;
-                text-align: initial;
-            }
-            .skills__container {
-                grid-template-columns: 1.5fr 1fr;
-                align-items: center;
-                text-align: initial;
-            }
-            .skills__list {
-                grid-template-columns: repeat(2, 1fr); /* 2 columns for skill cards on desktop */
-            }
-            .contact__container {
-                grid-template-columns: 1fr 1.5fr;
-                align-items: start;
-            }
-            .contact__info { text-align: left; }
+        .footer span {
+            color: var(--color-primary);
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
 
-    <header class="l-header">
-        <nav class="nav bd-grid">
-            <div>
-                <a href="#" class="nav__logo">RAKSHIT SINGH</a>
-            </div>
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="nav__logo">&lt;<span>Rakshit</span>/&gt;</a>
 
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                    <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                    <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                    <li><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#skills" class="nav__link">Skills</a></li>
+                    <li><a href="#certifications" class="nav__link">Certifications</a></li>
+                    <li><a href="#projects" class="nav__link">Projects</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
                 </ul>
             </div>
 
             <div class="nav__toggle" id="nav-toggle">
-                <i class='bx bx-menu'></i>
+                <i class="bx bx-menu"></i>
             </div>
         </nav>
     </header>
 
-    <main class="l-main">
-        <section class="home bd-grid" id="home">
-            <div class="home__data">
-                <h3 class="home__title">Hi, I'm</h3>
-                <h1 class="home__title"><span class="home__title-color">Rakshit Singh</span></h1>
-                <h2 class="home__title-subtitle">Level 50 Quant Developer & Trader</h2>
-                <a href="#projects" class="button">View Projects</a>
-            </div>
-
-            <div class="home__img">
-                <img src="assets/img/profile.jpg" alt="Rakshit Singh Profile Picture">
-            </div>
-
-            <div class="home__social">
-                <a href="https://www.linkedin.com/in/rakshit-singh-045974268/" class="home__social-icon" target="_blank"><i class='bx bxl-linkedin-square'></i></a>
-                <a href="https://github.com/rakshitsinghh" class="home__social-icon" target="_blank"><i class='bx bxl-github'></i></a>
-                <a href="mailto:rakshitsingh.jalal1202@gmail.com" class="home__social-icon"><i class='bx bx-mail-send'></i></a>
-            </div>
-        </section>
-
-        <section class="about section" id="about">
-            <h2 class="section-title">About Me</h2>
-            <div class="about__container bd-grid">
-                <div class="about__img">
-                    <img src="assets/img/about.jpg" alt="Rakshit Singh Working">
-                </div>
+    <main>
+        <!-- HERO SECTION -->
+        <section class="home" id="home">
+            <div class="container home__grid">
                 <div>
-                    <h3 class="home__title-subtitle" style="color: var(--color-primary); margin-bottom: 1rem;">Focused on Finance & Tech Integration</h3>
-                    <p class="about__text">
-                        I specialize in building **high-performance software systems** tailored for **Algorithmic Trading** and advanced **Data Science**. My core philosophy is **efficiency and iteration**—I rapidly develop robust prototypes, prioritizing minimal latency and maximum throughput.
-                        <br><br>
-                        My work is uniquely informed by my deep study of **market dynamics, economics, and behavioral finance** ("The Psychology of Money" meets high-level Python). I translate complex quantitative models into reliable, deployable trading infrastructure. I am currently pursuing opportunities to innovate within fintech and automated trading environments.
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        QUANTITATIVE DEV • AI & DATA SCIENCE
+                    </div>
+                    <h1 class="home__title">
+                        Hi, I'm <br>
+                        <span>Rakshit Singh Jalal</span>
+                    </h1>
+                    <p class="home__subtitle">// Algorithmic Trading • ML Systems • Full-Stack Engineering</p>
+                    <p class="home__desc">
+                        B.Tech AI & Data Science engineer specializing in quantitative Nifty market modeling, walk-forward machine learning pipelines, and scalable cloud & web applications.
                     </p>
-                    <a href="assets/docs/Rakshit_Singh_Resume.pdf" download class="button">Download Resume</a> 
+                    <div class="home__actions">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="bx bx-code-alt"></i> Explore Projects
+                        </a>
+                        <a href="#certifications" class="btn btn-outline">
+                            <i class="bx bx-award"></i> View Certificate
+                        </a>
+                    </div>
+                    <div class="home__socials">
+                        <a href="https://github.com/rakshitsinghh" target="_blank" class="home__social-link" aria-label="GitHub">
+                            <i class="bx bxl-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rakshit-singh-045974268/" target="_blank" class="home__social-link" aria-label="LinkedIn">
+                            <i class="bx bxl-linkedin"></i>
+                        </a>
+                        <a href="mailto:rakshitsingh.jalal1202@gmail.com" class="home__social-link" aria-label="Email">
+                            <i class="bx bx-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="home__img-wrapper">
+                    <div class="home__img-box">
+                        <img src="assets/img/profile.jpg" alt="Rakshit Singh Jalal" onerror="this.src='https://ui-avatars.com/api/?name=Rakshit+Singh+Jalal&background=FF5722&color=090910&size=400&bold=true'">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="skills section" id="skills">
-            <h2 class="section-title">Technical Expertise</h2>
-            <div class="skills__container bd-grid">
-                
-                <div class="skills__list">
-                    <h3 class="skills__subtitle" style="text-align: center; grid-column: 1 / -1;">Core & Quant Development</h3>
-                    
-                    <div class="skills__data skills__trading">
-                        <div class="skills__names">
-                            <i class='bx bxl-python skills__icon'></i>
-                            <span class="skills__name">Python & Algorithmic Trading</span>
-                            <span class="skills__name" style="color: var(--color-primary);">90%</span>
-                        </div>
-                        <div class="skills__bar"><div class="skills__percentage"></div></div>
-                    </div>
-                    
-                    <div class="skills__data skills__html">
-                        <div class="skills__names">
-                            <i class='bx bxl-html5 skills__icon'></i>
-                            <span class="skills__name">HTML, CSS, & Web Development</span>
-                            <span class="skills__name" style="color: var(--color-primary);">75%</span>
-                        </div>
-                        <div class="skills__bar"><div class="skills__percentage"></div></div>
-                    </div>
-
-                    <div class="skills__data skills__prompt">
-                        <div class="skills__names">
-                            <i class='bx bx-bot skills__icon'></i>
-                            <span class="skills__name">Prompt Engineering & LLMs</span>
-                            <span class="skills__name" style="color: var(--color-primary);">85%</span>
-                        </div>
-                        <div class="skills__bar"><div class="skills__percentage"></div></div>
-                    </div>
-
-                    <div class="skills__data skills__data-science">
-                        <div class="skills__names">
-                            <i class='bx bxs-bar-chart-alt-2 skills__icon'></i>
-                            <span class="skills__name">Data Analysis & Visualization</span>
-                            <span class="skills__name" style="color: var(--color-primary);">80%</span>
-                        </div>
-                        <div class="skills__bar"><div class="skills__percentage" style="width: 80%;"></div></div>
-                    </div>
-
+        <!-- ABOUT SECTION -->
+        <section class="section section-alt" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">01 // Profile</span>
+                    <h2 class="section-title">About Me</h2>
                 </div>
 
-                <div>
-                    <img src="assets/img/skills.jpg" alt="Code Snippet" class="skills__img">
+                <div class="about__grid">
+                    <div class="about__text">
+                        <p>
+                            I build <strong>data-driven software systems</strong> at the intersection of <strong>quantitative finance, machine learning, and full-stack web engineering</strong>. Currently pursuing my B.Tech in Artificial Intelligence & Data Science in Jaipur, I focus on rapid prototyping, clean architecture, and measurable performance.
+                        </p>
+                        <p>
+                            From engineering walk-forward <strong>LightGBM trading models</strong> and rule-based Opening Range Breakout (ORB) systems on Indian index data to deploying serverless <strong>AWS pipelines</strong> and custom e-commerce stacks, I turn complex analytical problems into production-ready tools.
+                        </p>
+                        <div style="margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+                            <a href="assets/docs/Rakshit_Singh_Resume.pdf" download class="btn btn-primary btn-sm">
+                                <i class="bx bx-download"></i> Download Resume
+                            </a>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openCertModal('Rakshit Singh Jalal.pdf', 'Official Certificate — Rakshit Singh Jalal')">
+                                <i class="bx bx-file"></i> Inspect Certificate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="about__stats">
+                        <div class="stat-card">
+                            <div class="stat-card__num">Python</div>
+                            <div class="stat-card__label">Primary language for Quant, ML & DSA</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__num">AI & DS</div>
+                            <div class="stat-card__label">B.Tech Engineering Specialization</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__num">AWS</div>
+                            <div class="stat-card__label">S3, Lambda & API Gateway Pipelines</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__num">100+</div>
+                            <div class="stat-card__label">Algorithmic & DSA Problems Solved</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="work section" id="projects">
-            <h2 class="section-title">High-Impact Projects</h2>
-            <div class="work__container bd-grid">
-                <a href="#" class="work__img">
-                    <img src="assets/img/trading_bot.jpg" alt="Trading Bot">
-                    <p>High-Frequency Trading Bot</p>
-                </a>
-                <a href="#" class="work__img">
-                    <img src="assets/img/sepa_system.jpg" alt="SEPA-like System">
-                    <p>SEPA-like Trading System Prototype</p>
-                </a>
-                <a href="#" class="work__img">
-                    <img src="assets/img/blinkit_app.jpg" alt="Blinkit Hyperlocal App">
-                    <p>Blinkit Hyperlocal Delivery App Clone</p>
-                </a>
-                <a href="#" class="work__img">
-                    <img src="assets/img/netflix_clone.jpg" alt="Netflix Clone">
-                    <p>Responsive Netflix Clone (Frontend)</p>
-                </a>
-                <a href="#" class="work__img">
-                    <img src="assets/img/chat_app.jpg" alt="Web Chat App">
-                    <p>Real-time Web Chat Application</p>
-                </a>
-                <a href="#" class="work__img">
-                    <img src="assets/img/model_optimization.jpg" alt="Model Optimization">
-                    <p>Machine Learning Model Optimization</p>
-                </a>
+        <!-- SKILLS SECTION -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">02 // Stack</span>
+                    <h2 class="section-title">Technical Expertise</h2>
+                </div>
+
+                <div class="skills__grid">
+                    <!-- Card 1 -->
+                    <div class="skill-card">
+                        <div class="skill-card__header">
+                            <div class="skill-card__icon"><i class="bx bx-line-chart"></i></div>
+                            <h3 class="skill-card__title">Quant & Algorithmic Trading</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Pine Script v5/v6</span>
+                            <span class="skill-tag">LightGBM</span>
+                            <span class="skill-tag">Walk-Forward Backtesting</span>
+                            <span class="skill-tag">Nifty ORB Systems</span>
+                            <span class="skill-tag">Broker APIs</span>
+                        </div>
+                        <div class="skill-meter__info">
+                            <span>Proficiency</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-meter__bar">
+                            <div class="skill-meter__fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="skill-card">
+                        <div class="skill-card__header">
+                            <div class="skill-card__icon"><i class="bx bx-brain"></i></div>
+                            <h3 class="skill-card__title">AI, LLMs & Data Science</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Pandas & NumPy</span>
+                            <span class="skill-tag">Scikit-Learn</span>
+                            <span class="skill-tag">RAG & Prompt Eng</span>
+                            <span class="skill-tag">Local LLMs (Ollama)</span>
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">DSA</span>
+                        </div>
+                        <div class="skill-meter__info">
+                            <span>Proficiency</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-meter__bar">
+                            <div class="skill-meter__fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="skill-card">
+                        <div class="skill-card__header">
+                            <div class="skill-card__icon"><i class="bx bx-server"></i></div>
+                            <h3 class="skill-card__title">Full-Stack & Cloud Infra</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML5 / Tailwind CSS</span>
+                            <span class="skill-tag">JavaScript / Node.js</span>
+                            <span class="skill-tag">Python Flask</span>
+                            <span class="skill-tag">AWS (S3, Lambda)</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">Apps Script</span>
+                        </div>
+                        <div class="skill-meter__info">
+                            <span>Proficiency</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="skill-meter__bar">
+                            <div class="skill-meter__fill" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="contact section" id="contact">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact__container bd-grid">
-                <div class="contact__info">
-                    <p>I am actively seeking roles and collaborations where I can apply my quantitative development skills. Let's build something impactful.</p>
-                    <a href="mailto:rakshitsingh.jalal1202@gmail.com">
-                        <i class='bx bx-envelope'></i> rakshitsingh.jalal1202@gmail.com
-                    </a>
-                    <a href="https://github.com/rakshitsinghh" target="_blank">
-                        <i class='bx bxl-github'></i> github.com/rakshitsinghh
-                    </a>
-                    <a href="https://www.linkedin.com/in/rakshit-singh-045974268/" target="_blank">
-                        <i class='bx bxl-linkedin-square'></i> linkedin.com/in/rakshit-singh
-                    </a>
+        <!-- CERTIFICATIONS SECTION -->
+        <section class="section section-alt" id="certifications">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">03 // Credentials</span>
+                    <h2 class="section-title">Verified Certifications</h2>
                 </div>
-                
-                <div class="contact__form-wrapper">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Your Name" class="contact__input">
-                        <input type="email" placeholder="Your Professional Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="5" class="contact__input" placeholder="Project details or collaboration inquiry..."></textarea>
-                        <input type="button" value="Send Message" class="button contact__button">
-                    </form>
+
+                <div class="cert__grid">
+                    <!-- Primary Certificate Card -->
+                    <div class="cert-card">
+                        <div>
+                            <span class="cert-card__badge">
+                                <i class="bx bxs-badge-check"></i> VERIFIED CREDENTIAL
+                            </span>
+                            <h3 class="cert-card__title">Official Certification — Rakshit Singh Jalal</h3>
+                            <p class="cert-card__issuer">
+                                Issued to <strong>Rakshit Singh Jalal</strong> • PDF Document Verified & Hosted in Repository
+                            </p>
+                        </div>
+
+                        <div class="cert-card__actions">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openCertModal('Rakshit Singh Jalal.pdf', 'Rakshit Singh Jalal — Certificate')">
+                                <i class="bx bx-show"></i> Preview Certificate
+                            </button>
+                            <a href="Rakshit Singh Jalal.pdf" download="Rakshit_Singh_Jalal_Certificate.pdf" class="btn btn-outline btn-sm">
+                                <i class="bx bx-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">04 // Builds</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                </div>
+
+                <div class="projects__grid">
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <div class="project-card__thumb">
+                            <img src="assets/img/trading_bot.jpg" alt="Walk-Forward LightGBM Quant System" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bx bx-candlestick project-card__fallback-icon" style="display:none;"></i>
+                        </div>
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Walk-Forward LightGBM Nifty Engine</h3>
+                            <p class="project-card__desc">
+                                Quantitative backtesting framework built on minute-level Nifty 50 data with strict out-of-sample walk-forward validation, risk-adjusted sizing, and regime filtering.
+                            </p>
+                            <div class="project-card__tech">
+                                <span>Python</span>
+                                <span>LightGBM</span>
+                                <span>Pandas</span>
+                                <span>NumPy</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="https://github.com/rakshitsinghh" target="_blank"><i class="bx bxl-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <div class="project-card__thumb">
+                            <img src="assets/img/sepa_system.jpg" alt="Godzilla ORB Strategy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bx bx-pulse project-card__fallback-icon" style="display:none;"></i>
+                        </div>
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Opening Range Breakout (ORB) Execution Engine</h3>
+                            <p class="project-card__desc">
+                                Rule-based intraday breakout architecture prototyped in Pine Script v6 and automated via Python broker APIs with automated stop-loss and drawdown guards.
+                            </p>
+                            <div class="project-card__tech">
+                                <span>Pine Script</span>
+                                <span>Python</span>
+                                <span>REST API</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="https://github.com/rakshitsinghh" target="_blank"><i class="bx bxl-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <div class="project-card__thumb">
+                            <img src="assets/img/model_optimization.jpg" alt="AWS Serverless Thumbnail Pipeline" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bx bxl-aws project-card__fallback-icon" style="display:none;"></i>
+                        </div>
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">AWS Serverless Image Processing Pipeline</h3>
+                            <p class="project-card__desc">
+                                Event-driven cloud workflow integrating Amazon S3 buckets, API Gateway, and a Python 3.12 Lambda function (Pillow) for automated image resizing and warehousing.
+                            </p>
+                            <div class="project-card__tech">
+                                <span>AWS S3</span>
+                                <span>AWS Lambda</span>
+                                <span>API Gateway</span>
+                                <span>Python</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="https://github.com/rakshitsinghh" target="_blank"><i class="bx bxl-github"></i> Architecture</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card">
+                        <div class="project-card__thumb">
+                            <img src="assets/img/chat_app.jpg" alt="Server-Side CAPI & Analytics Pipeline" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bx bx-data project-card__fallback-icon" style="display:none;"></i>
+                        </div>
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Server-Side Event Deduplication & CAPI</h3>
+                            <p class="project-card__desc">
+                                Zero-cost server-side telemetry pipeline built with Google Apps Script and Sheets to deduplicate browser/server conversion events with SHA-256 hashing.
+                            </p>
+                            <div class="project-card__tech">
+                                <span>Apps Script</span>
+                                <span>JavaScript</span>
+                                <span>Webhooks</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="https://github.com/rakshitsinghh" target="_blank"><i class="bx bxl-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="project-card">
+                        <div class="project-card__thumb">
+                            <img src="assets/img/blinkit_app.jpg" alt="Full-Stack Media & Web Suite" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bx bx-window-alt project-card__fallback-icon" style="display:none;"></i>
+                        </div>
+                        <div class="project-card__body">
+                            <h3 class="project-card__title">Full-Stack Web & Media Automation Suite</h3>
+                            <p class="project-card__desc">
+                                Collection of full-stack applications built with Python Flask, Node.js/Express, and responsive frontends including real-time chat and media processing utilities.
+                            </p>
+                            <div class="project-card__tech">
+                                <span>Flask</span>
+                                <span>Node.js</span>
+                                <span>Express</span>
+                                <span>HTML/CSS</span>
+                            </div>
+                            <div class="project-card__links">
+                                <a href="https://github.com/rakshitsinghh" target="_blank"><i class="bx bxl-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section section-alt" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">05 // Connect</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                </div>
+
+                <div class="contact__grid">
+                    <div class="contact__card">
+                        <h3 style="margin-bottom: 0.8rem;">Let's Build Together</h3>
+                        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                            Open to Quantitative Developer, AI/ML Engineer, and Software Development roles or high-impact technical collaborations.
+                        </p>
+
+                        <a href="mailto:rakshitsingh.jalal1202@gmail.com" class="contact__item">
+                            <i class="bx bx-envelope"></i>
+                            <div>
+                                <div style="font-size: 0.78rem; color: var(--color-text-muted);">Email</div>
+                                <div style="font-size: 0.92rem; font-weight: 600;">rakshitsingh.jalal1202@gmail.com</div>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/rakshitsinghh" target="_blank" class="contact__item">
+                            <i class="bx bxl-github"></i>
+                            <div>
+                                <div style="font-size: 0.78rem; color: var(--color-text-muted);">GitHub</div>
+                                <div style="font-size: 0.92rem; font-weight: 600;">github.com/rakshitsinghh</div>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/rakshit-singh-045974268/" target="_blank" class="contact__item">
+                            <i class="bx bxl-linkedin-square"></i>
+                            <div>
+                                <div style="font-size: 0.78rem; color: var(--color-text-muted);">LinkedIn</div>
+                                <div style="font-size: 0.92rem; font-weight: 600;">Rakshit Singh Jalal</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="contact__card">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <input type="text" id="sender-name" placeholder="Your Name" required class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="sender-email" placeholder="Your Email Address" required class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <textarea id="sender-msg" rows="5" placeholder="Tell me about the role, project, or idea..." required class="form-input"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="bx bx-send"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- PDF CERTIFICATE PREVIEW MODAL -->
+    <div class="modal" id="cert-modal" onclick="closeCertModalOnBackdrop(event)">
+        <div class="modal__content">
+            <div class="modal__header">
+                <span class="modal__title" id="modal-title">Certificate Preview</span>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <a id="modal-download" href="Rakshit Singh Jalal.pdf" download class="btn btn-primary btn-sm">
+                        <i class="bx bx-download"></i> Download
+                    </a>
+                    <button type="button" class="modal__close" onclick="closeCertModal()" aria-label="Close modal">
+                        <i class="bx bx-x"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal__body">
+                <iframe id="cert-iframe" src="" title="Certificate PDF Viewer"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
     <footer class="footer">
-        <p class="footer__copy">Level 50 Code &#169; Rakshit Singh. All rights reserved.</p>
-        <p class="footer__copy">Built with <i class='bx bxs-ghost' style="color: var(--color-primary);"></i> and optimized for performance.</p>
+        <div class="container">
+            <p>&copy; 2026 <span>Rakshit Singh Jalal</span>. Engineered for precision & performance.</p>
+        </div>
     </footer>
 
     <script>
-        // 1. Mobile Menu Toggle
-        const showMenu = (toggleId, navId) => {
-            const toggle = document.getElementById(toggleId),
-                  nav = document.getElementById(navId);
+        // Mobile Menu Toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav__link');
 
-            if (toggle && nav) {
-                toggle.addEventListener('click', () => {
-                    nav.classList.toggle('show');
-                });
-            }
-        };
-        showMenu('nav-toggle', 'nav-menu');
-
-        // 2. Remove Menu on Mobile Link Click
-        const navLink = document.querySelectorAll('.nav__link');
-
-        function linkAction() {
-            const navMenu = document.getElementById('nav-menu');
-            navMenu.classList.remove('show');
-        }
-        navLink.forEach(n => n.addEventListener('click', linkAction));
-
-        // 3. Scrollspy (Active Link Highlighting)
-        const sections = document.querySelectorAll('section[id]');
-
-        function scrollActive() {
-            const scrollY = window.pageYOffset;
-
-            sections.forEach(current => {
-                const sectionHeight = current.offsetHeight;
-                const sectionTop = current.offsetTop - 50;
-                const sectionId = current.getAttribute('id');
-                const navItem = document.querySelector('.nav__menu a[href*=' + sectionId + ']');
-
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    navItem?.classList.add('active-link');
-                } else {
-                    navItem?.classList.remove('active-link');
-                }
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
             });
         }
-        window.addEventListener('scroll', scrollActive);
-    </script>
 
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+
+        // Active Link Scrollspy
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            sections.forEach(section => {
+                const top = section.offsetTop - 90;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const navItem = document.querySelector(`.nav__menu a[href="#${id}"]`);
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(l => l.classList.remove('active-link'));
+                    navItem?.classList.add('active-link');
+                }
+            });
+        });
+
+        // Certificate Modal Functions
+        function openCertModal(pdfPath, title) {
+            const modal = document.getElementById('cert-modal');
+            const iframe = document.getElementById('cert-iframe');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDownload = document.getElementById('modal-download');
+
+            iframe.src = encodeURI(pdfPath);
+            modalTitle.textContent = title;
+            modalDownload.href = encodeURI(pdfPath);
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('cert-modal');
+            const iframe = document.getElementById('cert-iframe');
+            modal.classList.remove('open');
+            iframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        function closeCertModalOnBackdrop(e) {
+            if (e.target.id === 'cert-modal') {
+                closeCertModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCertModal();
+        });
+
+        // Functional Mailto Contact Form Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const msg = document.getElementById('sender-msg').value.trim();
+
+            const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+            window.location.href = `mailto:rakshitsingh.jalal1202@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
 </body>
 </html>

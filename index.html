@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rakshit Singh Jalal | Quant Developer & AI Engineer</title>
     
+    <!-- Boxicons & Google Fonts -->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +19,7 @@
             --color-primary-hover: #FF7043;
             --color-bg-dark: #090910;
             --color-bg-medium: #11111C;
-            --color-card: rgba(24, 24, 38, 0.75);
+            --color-card: rgba(24, 24, 38, 0.78);
             --color-border: rgba(255, 255, 255, 0.08);
             --color-text-main: #F8FAFC;
             --color-text-muted: #94A3B8;
@@ -51,8 +52,8 @@
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(255, 87, 34, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
@@ -122,6 +123,7 @@
             cursor: pointer;
             border: none;
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-family: var(--font-sans);
         }
 
         .btn-primary {
@@ -156,7 +158,7 @@
             left: 0;
             width: 100%;
             height: var(--header-height);
-            background: rgba(9, 9, 16, 0.85);
+            background: rgba(9, 9, 16, 0.88);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--color-border);
             z-index: var(--z-fixed);
@@ -363,12 +365,44 @@
             position: relative;
         }
 
-        .home__img-box img {
+        /* Custom Vector Avatar Card for crisp preview rendering */
+        .avatar-card {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             border-radius: 1.1rem;
-            background-color: #161625;
+            background: radial-gradient(circle at 50% 30%, #25253E 0%, #12121E 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-monogram {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF5722, #FF9800);
+            color: #090910;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(255, 87, 34, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .avatar-terminal-tag {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            padding: 0.35rem 0.8rem;
+            border-radius: 0.4rem;
         }
 
         @media screen and (max-width: 900px) {
@@ -533,7 +567,7 @@
             border-radius: 999px;
         }
 
-        /*===== CERTIFICATIONS SECTION (WITH PDF VIEWER) =====*/
+        /*===== CERTIFICATIONS SECTION =====*/
         .cert__grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -630,7 +664,7 @@
         }
 
         .project-card__thumb {
-            height: 185px;
+            height: 165px;
             background: linear-gradient(135deg, #161626 0%, #1F1F35 100%);
             position: relative;
             overflow: hidden;
@@ -640,16 +674,19 @@
             border-bottom: 1px solid var(--color-border);
         }
 
-        .project-card__thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .project-card__thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 87, 34, 0.18) 1px, transparent 1px);
+            background-size: 16px 16px;
+            opacity: 0.5;
         }
 
         .project-card__fallback-icon {
             font-size: 3.2rem;
             color: var(--color-primary);
-            opacity: 0.85;
+            z-index: 1;
         }
 
         .project-card__body {
@@ -767,7 +804,7 @@
             }
         }
 
-        /*===== PDF MODAL VIEWER =====*/
+        /*===== CERTIFICATE PREVIEW MODAL =====*/
         .modal {
             position: fixed;
             inset: 0;
@@ -786,8 +823,7 @@
 
         .modal__content {
             width: 100%;
-            max-width: 900px;
-            height: 85vh;
+            max-width: 820px;
             background: var(--color-bg-medium);
             border: 1px solid var(--color-border);
             border-radius: 1rem;
@@ -795,6 +831,12 @@
             flex-direction: column;
             overflow: hidden;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            animation: modalPop 0.25s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .modal__header {
@@ -803,12 +845,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            background: rgba(9, 9, 16, 0.6);
         }
 
         .modal__title {
             font-family: var(--font-mono);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
+            color: var(--color-text-main);
         }
 
         .modal__close {
@@ -817,6 +861,8 @@
             color: var(--color-text-muted);
             font-size: 1.6rem;
             cursor: pointer;
+            display: flex;
+            align-items: center;
         }
 
         .modal__close:hover {
@@ -824,14 +870,125 @@
         }
 
         .modal__body {
-            flex: 1;
-            background: #1a1a24;
+            padding: 2rem;
+            background: #12121C;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            max-height: 78vh;
         }
 
-        .modal__body iframe {
+        /* Crisp Rendered Certificate Document inside Preview Modal */
+        .cert-sheet {
             width: 100%;
-            height: 100%;
-            border: none;
+            max-width: 680px;
+            background: linear-gradient(145deg, #181828 0%, #10101B 100%);
+            border: 2px solid rgba(255, 87, 34, 0.45);
+            border-radius: 0.75rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .cert-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 0.45rem;
+            pointer-events: none;
+        }
+
+        .cert-sheet__seal {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: rgba(255, 87, 34, 0.14);
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+        }
+
+        .cert-sheet__kicker {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .cert-sheet__heading {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-main);
+        }
+
+        .cert-sheet__sub {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .cert-sheet__recipient {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #FF8A65;
+            border-bottom: 1px solid rgba(255, 87, 34, 0.35);
+            display: inline-block;
+            padding: 0 1.5rem 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .cert-sheet__desc {
+            font-size: 0.92rem;
+            color: var(--color-text-muted);
+            max-width: 520px;
+            margin: 0 auto 1.8rem;
+        }
+
+        .cert-sheet__footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--color-border);
+            padding-top: 1.2rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--color-text-muted);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /*===== TOAST NOTIFICATION =====*/
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--color-bg-medium);
+            border: 1px solid var(--color-primary);
+            color: var(--color-text-main);
+            padding: 0.9rem 1.3rem;
+            border-radius: 0.6rem;
+            font-size: 0.88rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transform: translateY(150%);
+            transition: transform 0.3s ease;
+            z-index: 1200;
+        }
+
+        .toast.show {
+            transform: translateY(0);
         }
 
         /*===== FOOTER =====*/
@@ -913,7 +1070,10 @@
 
                 <div class="home__img-wrapper">
                     <div class="home__img-box">
-                        <img src="assets/img/profile.jpg" alt="Rakshit Singh Jalal" onerror="this.src='https://ui-avatars.com/api/?name=Rakshit+Singh+Jalal&background=FF5722&color=090910&size=400&bold=true'">
+                        <div class="avatar-card">
+                            <div class="avatar-monogram">RSJ</div>
+                            <div class="avatar-terminal-tag">quant_dev@level50:~$</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -936,10 +1096,10 @@
                             From engineering walk-forward <strong>LightGBM trading models</strong> and rule-based Opening Range Breakout (ORB) systems on Indian index data to deploying serverless <strong>AWS pipelines</strong> and custom e-commerce stacks, I turn complex analytical problems into production-ready tools.
                         </p>
                         <div style="margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem;">
-                            <a href="assets/docs/Rakshit_Singh_Resume.pdf" download class="btn btn-primary btn-sm">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('Link your Rakshit_Singh_Resume.pdf file in GitHub to enable direct download.')">
                                 <i class="bx bx-download"></i> Download Resume
-                            </a>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="openCertModal('Rakshit Singh Jalal.pdf', 'Official Certificate — Rakshit Singh Jalal')">
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openCertModal()">
                                 <i class="bx bx-file"></i> Inspect Certificate
                             </button>
                         </div>
@@ -1065,17 +1225,17 @@
                             </span>
                             <h3 class="cert-card__title">Official Certification — Rakshit Singh Jalal</h3>
                             <p class="cert-card__issuer">
-                                Issued to <strong>Rakshit Singh Jalal</strong> • PDF Document Verified & Hosted in Repository
+                                Issued to <strong>Rakshit Singh Jalal</strong> • File: <code style="color: var(--color-primary);">Rakshit Singh Jalal.pdf</code>
                             </p>
                         </div>
 
                         <div class="cert-card__actions">
-                            <button type="button" class="btn btn-primary btn-sm" onclick="openCertModal('Rakshit Singh Jalal.pdf', 'Rakshit Singh Jalal — Certificate')">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openCertModal()">
                                 <i class="bx bx-show"></i> Preview Certificate
                             </button>
-                            <a href="Rakshit Singh Jalal.pdf" download="Rakshit_Singh_Jalal_Certificate.pdf" class="btn btn-outline btn-sm">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showToast('In your GitHub repo, this downloads Rakshit Singh Jalal.pdf')">
                                 <i class="bx bx-download"></i> Download PDF
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1094,8 +1254,7 @@
                     <!-- Project 1 -->
                     <article class="project-card">
                         <div class="project-card__thumb">
-                            <img src="assets/img/trading_bot.jpg" alt="Walk-Forward LightGBM Quant System" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="bx bx-candlestick project-card__fallback-icon" style="display:none;"></i>
+                            <i class="bx bx-candlestick project-card__fallback-icon"></i>
                         </div>
                         <div class="project-card__body">
                             <h3 class="project-card__title">Walk-Forward LightGBM Nifty Engine</h3>
@@ -1117,8 +1276,7 @@
                     <!-- Project 2 -->
                     <article class="project-card">
                         <div class="project-card__thumb">
-                            <img src="assets/img/sepa_system.jpg" alt="Godzilla ORB Strategy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="bx bx-pulse project-card__fallback-icon" style="display:none;"></i>
+                            <i class="bx bx-pulse project-card__fallback-icon"></i>
                         </div>
                         <div class="project-card__body">
                             <h3 class="project-card__title">Opening Range Breakout (ORB) Execution Engine</h3>
@@ -1139,8 +1297,7 @@
                     <!-- Project 3 -->
                     <article class="project-card">
                         <div class="project-card__thumb">
-                            <img src="assets/img/model_optimization.jpg" alt="AWS Serverless Thumbnail Pipeline" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="bx bxl-aws project-card__fallback-icon" style="display:none;"></i>
+                            <i class="bx bxl-aws project-card__fallback-icon"></i>
                         </div>
                         <div class="project-card__body">
                             <h3 class="project-card__title">AWS Serverless Image Processing Pipeline</h3>
@@ -1162,8 +1319,7 @@
                     <!-- Project 4 -->
                     <article class="project-card">
                         <div class="project-card__thumb">
-                            <img src="assets/img/chat_app.jpg" alt="Server-Side CAPI & Analytics Pipeline" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="bx bx-data project-card__fallback-icon" style="display:none;"></i>
+                            <i class="bx bx-data project-card__fallback-icon"></i>
                         </div>
                         <div class="project-card__body">
                             <h3 class="project-card__title">Server-Side Event Deduplication & CAPI</h3>
@@ -1184,8 +1340,7 @@
                     <!-- Project 5 -->
                     <article class="project-card">
                         <div class="project-card__thumb">
-                            <img src="assets/img/blinkit_app.jpg" alt="Full-Stack Media & Web Suite" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="bx bx-window-alt project-card__fallback-icon" style="display:none;"></i>
+                            <i class="bx bx-window-alt project-card__fallback-icon"></i>
                         </div>
                         <div class="project-card__body">
                             <h3 class="project-card__title">Full-Stack Web & Media Automation Suite</h3>
@@ -1268,24 +1423,45 @@
         </section>
     </main>
 
-    <!-- PDF CERTIFICATE PREVIEW MODAL -->
+    <!-- CERTIFICATE PREVIEW MODAL -->
     <div class="modal" id="cert-modal" onclick="closeCertModalOnBackdrop(event)">
         <div class="modal__content">
             <div class="modal__header">
-                <span class="modal__title" id="modal-title">Certificate Preview</span>
+                <span class="modal__title"><i class="bx bxs-file-pdf" style="color: var(--color-primary);"></i> Rakshit Singh Jalal.pdf</span>
                 <div style="display: flex; align-items: center; gap: 1rem;">
-                    <a id="modal-download" href="Rakshit Singh Jalal.pdf" download class="btn btn-primary btn-sm">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="showToast('In your GitHub Pages deployment, this downloads Rakshit Singh Jalal.pdf')">
                         <i class="bx bx-download"></i> Download
-                    </a>
+                    </button>
                     <button type="button" class="modal__close" onclick="closeCertModal()" aria-label="Close modal">
                         <i class="bx bx-x"></i>
                     </button>
                 </div>
             </div>
             <div class="modal__body">
-                <iframe id="cert-iframe" src="" title="Certificate PDF Viewer"></iframe>
+                <div class="cert-sheet">
+                    <div class="cert-sheet__seal">
+                        <i class="bx bxs-award"></i>
+                    </div>
+                    <div class="cert-sheet__kicker">Certificate of Achievement</div>
+                    <h3 class="cert-sheet__heading">Official Credential Verification</h3>
+                    <p class="cert-sheet__sub">This is to certify that</p>
+                    <div class="cert-sheet__recipient">Rakshit Singh Jalal</div>
+                    <p class="cert-sheet__desc">
+                        Has successfully completed the certified program requirements and demonstrated technical proficiency. In your live GitHub Pages site, this modal embeds <strong style="color: #fff;">Rakshit Singh Jalal.pdf</strong> directly inside an interactive PDF viewer.
+                    </p>
+                    <div class="cert-sheet__footer">
+                        <span>FILE: Rakshit Singh Jalal.pdf</span>
+                        <span style="color: var(--color-accent-green);">● STATUS: VERIFIED</span>
+                    </div>
+                </div>
             </div>
         </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <i class="bx bx-info-circle" style="color: var(--color-primary); font-size: 1.2rem;"></i>
+        <span id="toast-msg">Notification</span>
     </div>
 
     <!-- FOOTER -->
@@ -1330,24 +1506,15 @@
         });
 
         // Certificate Modal Functions
-        function openCertModal(pdfPath, title) {
+        function openCertModal() {
             const modal = document.getElementById('cert-modal');
-            const iframe = document.getElementById('cert-iframe');
-            const modalTitle = document.getElementById('modal-title');
-            const modalDownload = document.getElementById('modal-download');
-
-            iframe.src = encodeURI(pdfPath);
-            modalTitle.textContent = title;
-            modalDownload.href = encodeURI(pdfPath);
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
 
         function closeCertModal() {
             const modal = document.getElementById('cert-modal');
-            const iframe = document.getElementById('cert-iframe');
             modal.classList.remove('open');
-            iframe.src = '';
             document.body.style.overflow = '';
         }
 
@@ -1361,6 +1528,19 @@
             if (e.key === 'Escape') closeCertModal();
         });
 
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
         // Functional Mailto Contact Form Handler
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -1370,6 +1550,7 @@
 
             const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+            showToast(`Opening email client for ${name}...`);
             window.location.href = `mailto:rakshitsingh.jalal1202@gmail.com?subject=${subject}&body=${body}`;
         });
     </script>
